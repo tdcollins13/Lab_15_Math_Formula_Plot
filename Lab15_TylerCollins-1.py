@@ -3,7 +3,11 @@ File Name: Lab15_TylerCollins-1.py
 Author: Tyler D. Colins
 Date: 5/1/2026
 
-Purpose:
+Purpose: The purpose of this program is to utilize pyplot within the matplotlib 
+library to generate a formatted figure that displays the plot of an atypical 
+math formula. The specific math formula plotted in this program is represented 
+by the equation radius = theta*sin(4*theta), which generates a plot that looks 
+like a flower with 8 petals.
 """
 
 import matplotlib.pyplot as plt
@@ -11,17 +15,35 @@ import math
 
 
 class FlowerPlot:
+    """Creates a figure that displays a flower-like plot of the math formula 
+    radius = theta*sin(4*theta) using polar coordinates
+
+    Args:
+        revolutions (int): Represents the number of revolutions made by the 
+            formula to build the flower petals (visualized as the number of 
+            lines/layers within each flower petal)
+
+    Attributes:
+        num_points (int): The number of points used to generate the plot. Each 
+            point is representative of the math formula's output value/plot at 
+            an integer degree of rotation (1-360)
+        plot_points (list): A list whose values correspond to individual plot 
+            points. The length of this list represents the total degrees of 
+            rotation used to graph the entire plot
+        x_values (list): Contains the x-coordinates of each of the plot points 
+            used to visualize the formula
+        y_values (list): Contains the y-coordinates of each of the plot points 
+            used to visualize the formula
     """
-    """
-    def __init__(self, revolutions=5):
+    def __init__(self, revolutions: int = 5):
         self.revolutions = revolutions
-        self.num_points = revolutions * 360
-        self.x_values = [0]
-        self.y_values = [0]
+        self.num_points: int = revolutions * 360
+        self.plot_points: list = range(1, (self.num_points+1))
+        self.x_values: list = [0]
+        self.y_values: list = [0]
 
         # Extract the following code into methods
-        graph_points = range(1, (self.num_points+1))
-        for point in graph_points:
+        for point in self.plot_points:
             theta_radians = math.radians(point)
             radius = theta_radians * math.sin(4*theta_radians)
             x = radius * math.cos(theta_radians)
