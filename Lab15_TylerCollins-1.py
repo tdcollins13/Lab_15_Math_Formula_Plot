@@ -10,13 +10,15 @@ by the equation radius = theta*sin(4*theta), which generates a plot that looks
 like a flower with 8 petals.
 """
 
+# Import necessary modules/libraries
 import matplotlib.pyplot as plt
 import math
 
 
 class FlowerPlot:
     """Creates a figure that displays a flower-like plot of the math formula 
-    radius = theta*sin(4*theta) using polar coordinates
+    radius = theta*sin(4*theta) using polar coordinates (where radius is the 
+    distance from origin at any angle)
 
     Args:
         revolutions (int): Represents the number of revolutions made by the 
@@ -34,8 +36,12 @@ class FlowerPlot:
             used to visualize the formula
         y_values (list): Contains the y-coordinates of each of the plot points 
             used to visualize the formula
+        figure (Figure): The image containing the flower plot
+        graph (Axes): The plot of the defined math formula with labels and 
+            other formatting
     """
     def __init__(self, revolutions: int = 5):
+        # Initialize attributes
         self.revolutions = revolutions
         self.num_points: int = revolutions * 360
         self.plot_points: list = range(1, (self.num_points+1))
@@ -44,8 +50,13 @@ class FlowerPlot:
 
         # Calculate and plot formula values
         self.calc_values()
-        self.plot_values()
+        self.figure, self.graph = plt.subplots(facecolor='lightskyblue')
+        self.format_plot()
 
+        # Save and display generated plot as an image
+        plt.savefig('Lab15_flower_plot.png')
+        plt.show()
+        
 
     def calc_values(self):
         """Uses math formula to calculate the x and y coordinates of each point
@@ -61,13 +72,21 @@ class FlowerPlot:
             self.x_values.append(point_x_coord)
             self.y_values.append(point_y_coord)
 
-    
-    def plot_values(self):
-        """Plot formula using calculated coordinate values"""
-        figure, graph = plt.subplots()
-        graph.plot(self.x_values, self.y_values)
-        plt.show()
+
+    def format_plot(self):
+        """Formats the appearance of the polar coordinate flower plot"""
+        # Plot formula with gridlines and title
+        self.graph.plot(self.x_values, self.y_values, color='purple')
+        plt.grid(True)
+        self.graph.set_title('Polar Coordinates 8-Petal Flower', fontsize=20)
+        # Format titles and boundaries of axes
+        self.graph.set_xlabel('X-Coordinates', fontsize=10)
+        self.graph.set_xlim([-30, 30])
+        self.graph.set_ylabel('Y-Coordinates', fontsize=10)
+        self.graph.set_ylim([-30, 30])
 
 
+
+# Call methods of above class when program is run
 if __name__ == '__main__':
     flower = FlowerPlot()
