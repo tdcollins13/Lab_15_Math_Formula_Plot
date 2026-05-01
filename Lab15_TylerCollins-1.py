@@ -42,19 +42,31 @@ class FlowerPlot:
         self.x_values: list = [0]
         self.y_values: list = [0]
 
-        # Extract the following code into methods
-        for point in self.plot_points:
-            theta_radians = math.radians(point)
-            radius = theta_radians * math.sin(4*theta_radians)
-            x = radius * math.cos(theta_radians)
-            y = radius * math.sin(theta_radians)
-            self.x_values.append(x)
-            self.y_values.append(y)
+        # Calculate and plot formula values
+        self.calc_values()
+        self.plot_values()
 
+
+    def calc_values(self):
+        """Uses math formula to calculate the x and y coordinates of each point
+        to be plotted within the generated figure"""
+        for point in self.plot_points:
+            # Convert individual points (degrees) to radians
+            theta_radians = math.radians(point)
+            # Calculate coordinates of points using formula
+            radius = theta_radians * math.sin(4*theta_radians)
+            point_x_coord = radius * math.cos(theta_radians)
+            point_y_coord = radius * math.sin(theta_radians)
+            # Append coordinates to lists for plotting
+            self.x_values.append(point_x_coord)
+            self.y_values.append(point_y_coord)
+
+    
+    def plot_values(self):
+        """Plot formula using calculated coordinate values"""
         figure, graph = plt.subplots()
         graph.plot(self.x_values, self.y_values)
         plt.show()
-
 
 
 if __name__ == '__main__':
